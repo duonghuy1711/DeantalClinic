@@ -5,6 +5,7 @@ import HomeNavigator from './HomeNavigator';
 import CategoriesNavigator from './CategoriesNavigator';
 import MyBookingNavigator from './MyBookingNavigator';
 import ProfileNavigator from './ProfileNavigator';
+import FlappyBirdNavigator from './FlappyBirdNavigator';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { getFocusedRouteNameFromRoute } from '@react-navigation/native';
 
@@ -48,6 +49,9 @@ const TabNavigator = () => {
               case 'Profile':
                 iconName = focused ? 'person' : 'person-outline';
                 break;
+              case 'FlappyBird':
+                iconName = focused ? 'game-controller' : 'game-controller-outline';
+                break;
             }
 
             return <Ionicons name={iconName} size={size} color={color} />;
@@ -59,6 +63,13 @@ const TabNavigator = () => {
       <Tab.Screen name="Categories" component={CategoriesNavigator} />
       <Tab.Screen name="MyBooking" component={MyBookingNavigator} />
       <Tab.Screen name="Profile" component={ProfileNavigator} />
+      <Tab.Screen 
+        name="FlappyBird" 
+        component={FlappyBirdNavigator}
+        options={{
+          tabBarLabel: 'Game',
+        }}
+      />
     </Tab.Navigator>
   );
 };
