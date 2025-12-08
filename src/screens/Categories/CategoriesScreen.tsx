@@ -6,63 +6,79 @@ import {
   FlatList,
   StyleSheet,
   Image,
+  TouchableOpacity,
+  Alert,
 } from 'react-native';
-import { globalStyles } from '../../constants/globalStyles';
 
 const { width } = Dimensions.get('window');
 
 const categories = [
   {
     icon: require('../../assets/icon/Pulmonolog.png'),
-    label: 'Pulmonology',
+    label: 'Hô hấp',
+    route: 'Pulmonology',
   },
   {
     icon: require('../../assets/icon/Cosmetic.png'),
-    label: 'Cosmetic',
+    label: 'Thẩm mỹ răng',
+    route: 'Cosmetic',
   },
   {
     icon: require('../../assets/icon/Orthopaedic.png'),
-    label: 'Orthopaedic',
+    label: 'Chỉnh hình',
   },
   {
     icon: require('../../assets/icon/Pediatric.png'),
-    label: 'Pediatric',
+    label: 'Nhi khoa',
   },
   {
     icon: require('../../assets/icon/Dentist.png'),
-    label: 'Dentist',
+    label: 'Nha sĩ',
   },
   {
     icon: require('../../assets/icon/General.png'),
-    label: 'General',
+    label: 'Tổng quát',
   },
   {
     icon: require('../../assets/icon/Neurologist.png'),
-    label: 'Neurologist',
+    label: 'Thần kinh',
   },
   {
     icon: require('../../assets/icon/Prosthodontics.png'),
-    label: 'Prosthodontics',
+    label: 'Phục hình',
   },
   {
     icon: require('../../assets/icon/Haematology.png'),
-    label: 'Haematology',
+    label: 'Huyết học',
   },
   {
     icon: require('../../assets/icon/Endodontics.png'),
-    label: 'Endodontics',
+    label: 'Nội nha',
   },
   {
     icon: require('../../assets/icon/Oralsurgery.png'),
-    label: 'Oralsurgery',
+    label: 'Phẫu thuật miệng',
   },
   {
     icon: require('../../assets/icon/Periodontics.png'),
-    label: 'Periodontics',
+    label: 'Nha chu',
   },
 ];
 
-const CategoriesScreen = () => {
+const availableScreens = [
+  'Pulmonology',
+  'Cosmetic',
+];
+
+const CategoriesScreen = ({ navigation }: any) => {
+  const handlePress = (route?: string) => {
+    if (route && availableScreens.includes(route)) {
+      navigation.navigate(route);
+    } else {
+      Alert.alert('Thông báo', 'Chức năng đang phát triển');
+    }
+  };
+
   return (
     <View style={styles.container}>
       <FlatList
@@ -80,12 +96,15 @@ const CategoriesScreen = () => {
           paddingVertical: 20,
         }}
         renderItem={({ item }) => (
-          <View style={styles.itemWrapper}>
+          <TouchableOpacity
+            onPress={() => handlePress(item.route as any)}
+            style={styles.itemWrapper}
+          >
             <View style={styles.iconBox}>
               <Image source={item.icon} style={styles.icon} />
             </View>
             <Text style={styles.label}>{item.label}</Text>
-          </View>
+          </TouchableOpacity>
         )}
       />
     </View>

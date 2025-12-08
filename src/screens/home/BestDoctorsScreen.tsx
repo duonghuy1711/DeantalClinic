@@ -46,7 +46,7 @@ const DoctorCard = ({ item }: any) => {
         </View>
 
         <TouchableOpacity style={styles.button}>
-          <Text style={styles.buttonText}>View More</Text>
+          <Text style={styles.buttonText}>Xem thêm</Text>
         </TouchableOpacity>
       </View>
 
@@ -68,13 +68,13 @@ const BestDoctorsScreen = ({ navigation }: any) => {
   return (
     <View style={[globalStyles.section]}>
       <View style={[globalStyles.row, styles.categoryHeader]}>
-        <Text style={styles.sectionTitle}>Best doctors near you</Text>
+        <Text style={styles.sectionTitle}>Bác sĩ gần bạn</Text>
         <TouchableOpacity
           onPress={() =>
             navigation.navigate('Home', { screen: 'BestDoctorsSection' })
           }
         >
-          <Text style={[styles.sectionTitle, styles.viewAll]}>View all</Text>
+          <Text style={[styles.sectionTitle, styles.viewAll]}>Xem tất cả</Text>
         </TouchableOpacity>
       </View>
 

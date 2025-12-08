@@ -24,7 +24,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     window = UIWindow(frame: UIScreen.main.bounds)
 
     factory.startReactNative(
-      withModuleName: "DentalClinic",
+      withModuleName: "smile-bright-dental-app",
       in: window,
       launchOptions: launchOptions
     )

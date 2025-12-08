@@ -5,21 +5,45 @@ import {
   TouchableOpacity,
   TextInput,
   StyleSheet,
+  Alert,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { globalStyles } from '../../constants/globalStyles';
+import authApi from '../../api/authApi';
 
-const Verification = ({ navigation }: any) => {
-  const [otp, setOtp] = useState(['', '', '', '']);
-  const inputRefs = useRef<Array<TextInput | null>>([]);
+const Verification = ({ navigation, route }: any) => {
+  const emailFromRoute = route?.params?.email;
+  const [otp, setOtp] = useState('');
+  const inputRef = useRef<TextInput | null>(null);
 
-  const handleChange = (text: string, index: number) => {
-    const newOtp = [...otp];
-    newOtp[index] = text;
-    setOtp(newOtp);
+  const handleVerify = async () => {
+    const code = otp.trim();
+    if (!code) {
+      Alert.alert('Vui lòng nhập mã xác minh');
+      return;
+    }
+    try {
+      await authApi.verifyOtpChangePassword(code);
+      Alert.alert('Xác minh thành công');
+      // Ensure email is valid before navigation
+      const validEmail = emailFromRoute && typeof emailFromRoute === 'string' && emailFromRoute.trim()
+        ? emailFromRoute.trim()
+        : '';
+      navigation.navigate('ResetPassword', { 
+        email: validEmail, 
+        otp: code.trim() 
+      });
+    } catch (error) {
+      Alert.alert('Xác minh thất bại', (error as any)?.response?.data?.message || 'Mã OTP không hợp lệ');
+    }
+  };
 
-    if (text && index < 3) {
-      inputRefs.current[index + 1]?.focus();
+  const handleResend = async () => {
+    try {
+      await authApi.resendOtpChangePassword();
+      Alert.alert('Đã gửi lại mã OTP');
+    } catch (error) {
+      Alert.alert('Gửi lại thất bại', (error as any)?.response?.data?.message || 'Vui lòng thử lại');
     }
   };
 
@@ -51,35 +75,33 @@ const Verification = ({ navigation }: any) => {
           { fontSize: 16, lineHeight: 25, textAlign: 'center', marginTop: 15 },
         ]}
       >
-        Chúng tôi sẽ gửi mã xác minh đến địa chỉ email của bạn. Vui lòng nhập mã
-        xác minh vào ô dưới đây.
+        Chúng tôi đã gửi mã xác minh đến email của bạn. Vui lòng nhập mã bên dưới.
       </Text>
 
       {/* Email info */}
-      <Text
-        style={[
-          [globalStyles.section],
-          { fontSize: 15, fontWeight: '500', textAlign: 'center', marginTop: 10 },
-        ]}
-      >
-        Mã được gửi đến huy123@gmail.com
-      </Text>
+      {!!emailFromRoute && (
+        <Text
+          style={[
+            [globalStyles.section],
+            { fontSize: 15, fontWeight: '500', textAlign: 'center', marginTop: 10 },
+          ]}
+        >
+          Mã được gửi đến {emailFromRoute}
+        </Text>
+      )}
 
-      {/* OTP Inputs */}
-      <View style={styles.otpContainer}>
-        {otp.map((digit, index) => (
-          <TextInput
-            key={index}
-            ref={ref => {
-              inputRefs.current[index] = ref;
-            }}
-            value={digit}
-            onChangeText={text => handleChange(text, index)}
-            keyboardType="numeric"
-            maxLength={1}
-            style={styles.otpInput}
-          />
-        ))}
+      {/* OTP Input single */}
+      <View style={styles.otpContainerSingle}>
+        <TextInput
+          ref={ref => { inputRef.current = ref; }}
+          value={otp}
+          onChangeText={setOtp}
+          keyboardType="default"
+          autoCapitalize="none"
+          autoCorrect={false}
+          placeholder="Nhập mã"
+          style={styles.otpInputSingle}
+        />
       </View>
 
       <View
@@ -92,7 +114,7 @@ const Verification = ({ navigation }: any) => {
         ]}
       >
         <TouchableOpacity
-          onPress={() => navigation.navigate('ResetPassword')}
+          onPress={handleVerify}
           activeOpacity={0.8}
           style={{
             width: '100%',
@@ -124,7 +146,7 @@ const Verification = ({ navigation }: any) => {
         ]}
       >
         <Text style={{ fontSize: 15 }}>Bạn chưa nhận được mã? </Text>
-        <TouchableOpacity onPress={() => navigation.navigate('')}>
+        <TouchableOpacity onPress={handleResend}>
           <Text style={{ color: '#0066cc', fontSize: 15, fontWeight: 'bold' }}>
             Gửi lại ngay
           </Text>
@@ -137,21 +159,18 @@ const Verification = ({ navigation }: any) => {
 export default Verification;
 
 const styles = StyleSheet.create({
-  otpContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
+  otpContainerSingle: {
     marginTop: 30,
     marginBottom: 40,
     paddingHorizontal: 20,
   },
-  otpInput: {
+  otpInputSingle: {
     borderWidth: 1,
     borderColor: '#000',
-    width: 50,
     height: 50,
     borderRadius: 8,
-    textAlign: 'center',
-    fontSize: 18,
-    fontWeight: 'bold',
+    paddingHorizontal: 12,
+    fontSize: 16,
+    fontWeight: '500',
   },
 });

@@ -1,0 +1,251 @@
+# PRODUCT REQUIREMENTS DOCUMENT (PRD)
+## smile-bright-dental-app - Ứng dụng Phòng khám Nha khoa
+
+### 1. TỔNG QUAN SẢN PHẨM
+
+**Tên sản phẩm:** smile-bright-dental-app  
+**Phiên bản:** 0.0.1  
+**Nền tảng:** React Native (iOS & Android)  
+**Ngôn ngữ:** TypeScript  
+**Mục tiêu:** Ứng dụng di động giúp bệnh nhân dễ dàng tìm kiếm, đặt lịch và quản lý các dịch vụ nha khoa
+
+### 2. MỤC TIÊU KINH DOANH
+
+- Cung cấp nền tảng kết nối bệnh nhân với các bác sĩ nha khoa
+- Tăng cường trải nghiệm người dùng trong việc tìm kiếm và đặt lịch khám nha khoa
+- Hỗ trợ tư vấn nha khoa thông qua AI ChatBot
+- Tạo cộng đồng người dùng quan tâm đến sức khỏe răng miệng
+
+### 3. ĐỐI TƯỢNG NGƯỜI DÙNG
+
+**Người dùng chính:**
+- Bệnh nhân cần dịch vụ nha khoa (18-65 tuổi)
+- Người dùng có smartphone và biết sử dụng ứng dụng di động
+- Quan tâm đến sức khỏe răng miệng
+
+**Người dùng phụ:**
+- Bác sĩ nha khoa (trong tương lai)
+- Phòng khám nha khoa (trong tương lai)
+
+### 4. TÍNH NĂNG CHÍNH
+
+#### 4.1. Xác thực người dùng (Authentication)
+- **Đăng ký tài khoản:**
+  - Đăng ký bằng email và mật khẩu
+  - Xác thực OTP qua email
+  - Thông tin: Họ tên, email, mật khẩu
+  - Validation đầy đủ cho tất cả trường
+
+- **Đăng nhập:**
+  - Đăng nhập bằng email/username và mật khẩu
+  - Tùy chọn "Ghi nhớ đăng nhập"
+  - Đăng nhập bằng Google/Facebook (UI sẵn sàng)
+  - Lưu trữ token trong AsyncStorage
+
+- **Quản lý mật khẩu:**
+  - Quên mật khẩu
+  - Reset mật khẩu qua email
+  - Xác thực OTP để đổi mật khẩu
+
+#### 4.2. Onboarding & Splash Screen
+- **Splash Screen:** Hiển thị logo và loading
+- **Onboarding:** 3 màn hình giới thiệu ứng dụng
+- **Điều hướng thông minh:** Tự động chuyển đến màn hình phù hợp
+
+#### 4.3. Trang chủ (Home)
+- **Banner quảng cáo:** Swiper hiển thị các dịch vụ nổi bật
+- **Danh mục nhanh:** 4 danh mục chính (Pulmonology, Cosmetic, Orthopaedic, Pediatric)
+- **Dịch vụ phổ biến:** Hiển thị các dịch vụ nha khoa được yêu thích
+- **Bác sĩ tốt nhất:** Danh sách bác sĩ gần vị trí người dùng
+- **Gợi ý:** Các dịch vụ được đề xuất
+
+#### 4.4. Danh mục dịch vụ (Categories)
+- **12 chuyên khoa nha khoa:**
+  - Pulmonology, Cosmetic, Orthopaedic, Pediatric
+  - Dentist, General, Neurologist, Prosthodontics
+  - Haematology, Endodontics, Oralsurgery, Periodontics
+- **Giao diện lưới:** 3 cột, dễ dàng tìm kiếm
+- **Chi tiết chuyên khoa:** Màn hình riêng cho từng chuyên khoa
+
+#### 4.5. Đặt lịch (My Booking)
+- **Trạng thái:** Đang phát triển
+- **Dự kiến:** Quản lý lịch hẹn, lịch sử khám
+
+#### 4.6. Hồ sơ cá nhân (Profile)
+- **Thông tin cá nhân:** Avatar, tên, email
+- **Các tùy chọn:**
+  - My profile
+  - Favourites
+  - Privacy policy
+  - Settings
+  - About us
+  - Log Out
+- **Đăng xuất:** Xóa token và chuyển về màn hình đăng nhập
+
+#### 4.7. AI ChatBot
+- **Tích hợp OpenRouter API:** Sử dụng model cypher-alpha:free
+- **Chuyên về nha khoa:** Trả lời các câu hỏi về sức khỏe răng miệng
+- **Giao diện chat:** Tin nhắn người dùng (xanh) và bot (xám)
+- **Xử lý lỗi:** Thông báo lỗi khi không kết nối được
+
+### 5. KIẾN TRÚC KỸ THUẬT
+
+#### 5.1. Công nghệ sử dụng
+- **Framework:** React Native 0.80.0
+- **Language:** TypeScript 5.0.4
+- **Navigation:** React Navigation v7
+- **State Management:** React Hooks + AsyncStorage
+- **HTTP Client:** Axios
+- **UI Components:** React Native Vector Icons
+- **Styling:** StyleSheet + Linear Gradient
+
+#### 5.2. Cấu trúc thư mục
+```
+src/
+├── api/           # API services
+├── assets/        # Images, icons, fonts
+├── components/    # Reusable components
+├── constants/     # App constants & styles
+├── hooks/         # Custom hooks
+├── modal/         # Modal components
+├── navigation/    # Navigation setup
+├── screens/       # Screen components
+└── types/         # TypeScript types
+```
+
+#### 5.3. Navigation Structure
+- **Root Navigator:** Quản lý authentication state
+- **Auth Navigator:** Login, SignUp, ForgotPassword, etc.
+- **Tab Navigator:** Home, Categories, MyBooking, Profile, ChatBot
+- **Stack Navigators:** Nested navigation cho từng tab
+
+### 6. API INTEGRATION
+
+#### 6.1. Authentication API
+- **Base URL:** Configurable qua environment variables
+- **Endpoints:**
+  - POST /auth/login
+  - POST /auth/register
+  - GET /auth/reset-password
+  - GET /auth/resend-otp-to-register
+  - GET /auth/complete-register-account
+  - GET /api/v1/auth/verify-otp-change-password
+  - GET /api/v1/auth/resend-otp-change-password
+
+#### 6.2. External APIs
+- **OpenRouter API:** Cho AI ChatBot
+- **Google/Facebook:** Social login (UI ready)
+
+### 7. THIẾT KẾ UI/UX
+
+#### 7.1. Design System
+- **Primary Color:** #0066cc (Blue)
+- **Secondary Colors:** Gray tones
+- **Typography:** System fonts với các weight khác nhau
+- **Spacing:** Consistent padding và margins
+- **Icons:** Ionicons, MaterialCommunityIcons
+
+#### 7.2. Responsive Design
+- **Screen Sizes:** Hỗ trợ đa dạng kích thước màn hình
+- **Orientation:** Portrait và Landscape
+- **Safe Areas:** Sử dụng SafeAreaView
+
+### 8. TÍNH NĂNG TƯƠNG LAI
+
+#### 8.1. Phase 2
+- **Đặt lịch hoàn chỉnh:** Tích hợp calendar và booking system
+- **Thanh toán:** Payment gateway integration
+- **Push notifications:** Nhắc nhở lịch hẹn
+- **Đánh giá bác sĩ:** Rating và review system
+
+#### 8.2. Phase 3
+- **Telemedicine:** Video call với bác sĩ
+- **Health records:** Lưu trữ hồ sơ sức khỏe
+- **Insurance integration:** Tích hợp bảo hiểm
+- **Multi-language:** Hỗ trợ đa ngôn ngữ
+
+### 9. YÊU CẦU KỸ THUẬT
+
+#### 9.1. Performance
+- **App size:** Tối ưu hóa assets và dependencies
+- **Loading time:** Splash screen tối thiểu 2 giây
+- **Memory usage:** Efficient image loading và caching
+
+#### 9.2. Security
+- **Token storage:** Secure storage cho access tokens
+- **API security:** HTTPS và proper authentication headers
+- **Data validation:** Client-side validation cho tất cả inputs
+
+#### 9.3. Compatibility
+- **iOS:** iOS 11.0+
+- **Android:** API level 21+ (Android 5.0)
+- **React Native:** 0.80.0
+- **Node.js:** >=18
+
+### 10. TESTING STRATEGY
+
+#### 10.1. Unit Testing
+- **Framework:** Jest
+- **Coverage:** Components, utilities, API services
+
+#### 10.2. Integration Testing
+- **Navigation:** Test navigation flows
+- **API:** Test API integration và error handling
+
+#### 10.3. Manual Testing
+- **Device testing:** iOS và Android devices
+- **User flows:** End-to-end user journeys
+
+### 11. DEPLOYMENT
+
+#### 11.1. Development
+- **Environment:** Development với ngrok cho API testing
+- **Debugging:** React Native Debugger và Flipper
+
+#### 11.2. Production
+- **App Store:** iOS App Store submission
+- **Google Play:** Android Play Store submission
+- **CI/CD:** Automated build và deployment pipeline
+
+### 12. METRICS & ANALYTICS
+
+#### 12.1. User Metrics
+- **User registration:** Số lượng đăng ký mới
+- **User retention:** Tỷ lệ người dùng quay lại
+- **Session duration:** Thời gian sử dụng app
+
+#### 12.2. Feature Usage
+- **Popular services:** Dịch vụ được xem nhiều nhất
+- **ChatBot usage:** Số lượng tin nhắn và satisfaction
+- **Category views:** Chuyên khoa được quan tâm
+
+### 13. RISK ASSESSMENT
+
+#### 13.1. Technical Risks
+- **API downtime:** Fallback mechanisms
+- **Performance issues:** Code optimization và monitoring
+- **Platform updates:** React Native version compatibility
+
+#### 13.2. Business Risks
+- **User adoption:** Marketing và user acquisition strategy
+- **Competition:** Unique value proposition
+- **Regulatory:** Healthcare app compliance
+
+### 14. SUCCESS CRITERIA
+
+#### 14.1. Launch Goals
+- **User registration:** 1000+ users trong 3 tháng đầu
+- **App store rating:** 4.0+ stars
+- **Crash rate:** <1%
+
+#### 14.2. Long-term Goals
+- **Monthly active users:** 10,000+ trong 1 năm
+- **Booking conversion:** 15%+ từ view to booking
+- **User satisfaction:** 4.5+ rating
+
+---
+
+**Document Version:** 1.0  
+**Last Updated:** [Current Date]  
+**Author:** Development Team  
+**Reviewers:** Product Manager, Tech Lead

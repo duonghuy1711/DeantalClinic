@@ -72,7 +72,7 @@ const DoctorCardSection = ({ item }: any) => {
         </View>
 
         <TouchableOpacity style={styles.button}>
-          <Text style={styles.buttonText}>View More</Text>
+          <Text style={styles.buttonText}>Xem thêm</Text>
         </TouchableOpacity>
       </View>
 
@@ -106,7 +106,7 @@ const BestDoctorsSection = ({ navigation }: any) => {
         {/* Title */}
         <View style={{ flex: 1, alignItems: 'center', marginRight: 24 }}>
           <Text style={{ fontSize: 18, fontWeight: '600' }}>
-            Best doctors near you
+            Bác sĩ gần bạn
           </Text>
         </View>
       </View>

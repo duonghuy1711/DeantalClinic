@@ -4,6 +4,9 @@ import {
   TextInput,
   StyleSheet,
   TouchableOpacity,
+  StyleProp,
+  ViewStyle,
+  TextStyle,
 } from 'react-native';
 import React, { ReactNode } from 'react';
 
@@ -16,6 +19,9 @@ interface Props {
   keyboardType?: any;
   rightIcon?: ReactNode;
   onRightIconPress?: () => void;
+  containerStyle?: StyleProp<ViewStyle>;
+  inputStyle?: StyleProp<TextStyle>;
+  placeholderTextColor?: string;
 }
 
 const InputComponent = (prop: Props) => {
@@ -28,10 +34,13 @@ const InputComponent = (prop: Props) => {
     keyboardType,
     rightIcon,
     onRightIconPress,
+    containerStyle,
+    inputStyle,
+    placeholderTextColor,
   } = prop;
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, containerStyle]}>
       {icon && <View style={styles.leftIcon}>{icon}</View>}
 
       <TextInput
@@ -43,6 +52,8 @@ const InputComponent = (prop: Props) => {
         autoComplete="off"
         textContentType="none" //tắt gợi ý bàn phím
         keyboardAppearance="default"
+        style={[styles.textInput, inputStyle]}
+        placeholderTextColor={placeholderTextColor || '#7a7a7a'}
       />
 
       {rightIcon && (
@@ -55,32 +66,28 @@ const InputComponent = (prop: Props) => {
 };
 
 export default InputComponent;
+
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
-    borderColor: '#ccc',
+    borderColor: '#E5E5E7',
     borderWidth: 1,
-    borderRadius: 10,
-    minHeight: 50,
-    paddingHorizontal: 10,
+    borderRadius: 8,
+    minHeight: 48,
+    paddingHorizontal: 12,
     alignItems: 'center',
+    backgroundColor: '#fff',
   },
   leftIcon: {
     marginRight: 8,
   },
-  inputWrapper: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  input: {
+  textInput: {
     flex: 1,
     paddingVertical: 12,
-    paddingRight: 40, // Chừa chỗ cho rightIcon
+    fontSize: 16,
+    color: '#000',
   },
   rightIcon: {
-    position: 'absolute',
-    right: 0,
-    padding: 10,
+    padding: 8,
   },
 });
